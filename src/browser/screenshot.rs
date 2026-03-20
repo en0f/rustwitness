@@ -70,10 +70,7 @@ async fn capture_screenshot_inner(
         .context("Failed to capture screenshot")?;
 
     // 4. Extract DOM via JavaScript
-    let dom = match page
-        .evaluate("document.documentElement.outerHTML")
-        .await
-    {
+    let dom = match page.evaluate("document.documentElement.outerHTML").await {
         Ok(result) => result.into_value::<String>().ok(),
         Err(_) => None,
     };

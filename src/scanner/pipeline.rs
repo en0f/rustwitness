@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -209,6 +209,7 @@ impl Scanner {
 
 /// Process a single URL through the scan pipeline: preflight, tech detection,
 /// and optionally screenshot capture.
+#[allow(clippy::too_many_arguments)]
 async fn process_url(
     url: &str,
     preflight: &PreflightClient,
@@ -218,7 +219,7 @@ async fn process_url(
     resolution: (u32, u32),
     delay: u64,
     timeout: u64,
-    destination: &PathBuf,
+    destination: &Path,
 ) -> ScanResult {
     // a) Run preflight
     let mut result = match preflight.execute(url).await {
@@ -269,18 +270,18 @@ async fn process_url(
                             // Store DOM and logs
                             result.dom = screenshot_data.dom;
                             if !screenshot_data.console_logs.is_empty() {
-                                result.console_logs =
-                                    Some(screenshot_data.console_logs.join("\n"));
+                                result.console_logs = Some(screenshot_data.console_logs.join("\n"));
                             }
                             if !screenshot_data.network_logs.is_empty() {
-                                result.network_logs =
-                                    Some(screenshot_data.network_logs.join("\n"));
+                                result.network_logs = Some(screenshot_data.network_logs.join("\n"));
                             }
 
                             // e) Save screenshot to file
                             let filename = url_to_filename(url);
                             let screenshot_path = destination.join(&filename);
-                            if let Ok(()) = tokio::fs::write(&screenshot_path, &screenshot_data.png_bytes).await {
+                            if let Ok(()) =
+                                tokio::fs::write(&screenshot_path, &screenshot_data.png_bytes).await
+                            {
                                 result.screenshot_path =
                                     Some(screenshot_path.to_string_lossy().to_string());
                             }
@@ -305,7 +306,9 @@ async fn process_url(
 /// Remove duplicate URLs while preserving order.
 pub fn dedup_urls(urls: Vec<String>) -> Vec<String> {
     let mut seen = HashSet::new();
-    urls.into_iter().filter(|u| seen.insert(u.clone())).collect()
+    urls.into_iter()
+        .filter(|u| seen.insert(u.clone()))
+        .collect()
 }
 
 /// Compute a perceptual hash (gradient/difference hash) from PNG bytes.

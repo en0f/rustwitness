@@ -71,12 +71,25 @@ pub enum ScanError {
 impl ScanResult {
     pub fn new(url: String) -> Self {
         Self {
-            id: None, url, final_url: None, response_code: None,
-            response_reason: None, proto: None, content_length: None,
-            title: None, perception_hash: None, screenshot_path: None,
-            dom: None, console_logs: None, network_logs: None,
-            is_pdf: false, failed: false, failed_reason: None,
-            created_at: None, headers: Vec::new(), tls: None,
+            id: None,
+            url,
+            final_url: None,
+            response_code: None,
+            response_reason: None,
+            proto: None,
+            content_length: None,
+            title: None,
+            perception_hash: None,
+            screenshot_path: None,
+            dom: None,
+            console_logs: None,
+            network_logs: None,
+            is_pdf: false,
+            failed: false,
+            failed_reason: None,
+            created_at: None,
+            headers: Vec::new(),
+            tls: None,
             technologies: Vec::new(),
         }
     }

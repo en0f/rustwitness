@@ -1,1 +1,6 @@
 target/
+*.sqlite3
+*.db
+rustwitness.jsonl
+rustwitness.csv
+screenshots/

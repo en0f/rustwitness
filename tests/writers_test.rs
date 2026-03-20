@@ -1,7 +1,7 @@
 use rustwitness::models::*;
 use rustwitness::writers::*;
-use tempfile::NamedTempFile;
 use std::io::Read;
+use tempfile::NamedTempFile;
 
 fn sample_result() -> ScanResult {
     let mut r = ScanResult::new("https://example.com".into());

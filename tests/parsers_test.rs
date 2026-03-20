@@ -42,12 +42,8 @@ fn test_nmap_parser() {
 #[test]
 fn test_nmap_parser_service_filter() {
     let all_urls = NmapParser::parse("testdata/nmap_sample.xml", &[], true).unwrap();
-    let filtered = NmapParser::parse(
-        "testdata/nmap_sample.xml",
-        &["ssh".to_string()],
-        false,
-    )
-    .unwrap();
+    let filtered =
+        NmapParser::parse("testdata/nmap_sample.xml", &["ssh".to_string()], false).unwrap();
     assert!(filtered.len() <= all_urls.len());
 }
 

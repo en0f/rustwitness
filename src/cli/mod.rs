@@ -29,7 +29,7 @@ pub struct Cli {
 #[derive(Subcommand, Debug)]
 pub enum Commands {
     /// Take screenshots
-    Scan(scan::ScanCommand),
+    Scan(Box<scan::ScanCommand>),
 
     /// Start the report web server
     Server(server::ServerArgs),

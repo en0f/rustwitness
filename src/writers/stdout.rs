@@ -1,7 +1,7 @@
+use super::Writer;
+use crate::models::ScanResult;
 use anyhow::Result;
 use async_trait::async_trait;
-use crate::models::ScanResult;
-use super::Writer;
 
 pub struct StdoutWriter;
 

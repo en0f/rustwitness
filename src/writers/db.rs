@@ -1,9 +1,9 @@
-use std::sync::Arc;
-use anyhow::Result;
-use async_trait::async_trait;
+use super::Writer;
 use crate::models::ScanResult;
 use crate::storage::Storage;
-use super::Writer;
+use anyhow::Result;
+use async_trait::async_trait;
+use std::sync::Arc;
 
 pub struct DbWriter {
     storage: Arc<dyn Storage>,

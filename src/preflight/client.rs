@@ -62,12 +62,7 @@ impl PreflightClient {
         // Capture status
         let status = response.status();
         result.response_code = Some(status.as_u16() as i32);
-        result.response_reason = Some(
-            status
-                .canonical_reason()
-                .unwrap_or("Unknown")
-                .to_string(),
-        );
+        result.response_reason = Some(status.canonical_reason().unwrap_or("Unknown").to_string());
 
         // Capture HTTP version
         result.proto = Some(format!("{:?}", response.version()));
@@ -98,10 +93,7 @@ impl PreflightClient {
         }
 
         // Read body for title extraction
-        let body = response
-            .text()
-            .await
-            .unwrap_or_default();
+        let body = response.text().await.unwrap_or_default();
 
         // Extract title from HTML
         let title_re = Regex::new(r"(?is)<title[^>]*>(.*?)</title>").unwrap();

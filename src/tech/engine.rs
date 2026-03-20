@@ -122,9 +122,7 @@ impl TechEngine {
                     });
 
                 // If we got a version now but didn't before, update it
-                if let (Some(ref v), Some(existing)) =
-                    (&version, found.get_mut(&rule.name))
-                {
+                if let (Some(ref v), Some(existing)) = (&version, found.get_mut(&rule.name)) {
                     if existing.version.is_none() {
                         existing.version = Some(v.clone());
                     }

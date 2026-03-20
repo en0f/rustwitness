@@ -1,11 +1,11 @@
+use crate::server::routes::AppState;
 use axum::{
-    extract::{State, Path, Query},
+    extract::{Path, Query, State},
     http::StatusCode,
-    response::{Json, IntoResponse},
+    response::{IntoResponse, Json},
 };
 use serde::Deserialize;
 use std::sync::Arc;
-use crate::server::routes::AppState;
 
 #[utoipa::path(
     get,
@@ -98,8 +98,7 @@ pub async fn get_screenshot(
                         } else {
                             "image/png"
                         };
-                        ([(axum::http::header::CONTENT_TYPE, content_type)], bytes)
-                            .into_response()
+                        ([(axum::http::header::CONTENT_TYPE, content_type)], bytes).into_response()
                     }
                     Err(_) => StatusCode::NOT_FOUND.into_response(),
                 }
@@ -180,9 +179,7 @@ pub async fn search(
         (status = 500, description = "Internal server error")
     )
 )]
-pub async fn stats(
-    State(state): State<Arc<AppState>>,
-) -> impl IntoResponse {
+pub async fn stats(State(state): State<Arc<AppState>>) -> impl IntoResponse {
     match state.storage.get_stats().await {
         Ok(stats) => Json(stats).into_response(),
         Err(e) => (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response(),

@@ -25,68 +25,64 @@ impl NmapParser {
 
         loop {
             match reader.read_event() {
-                Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
-                    match e.name().as_ref() {
-                        b"host" => {
-                            in_host = true;
-                            current_host = None;
-                        }
-                        b"address" if in_host => {
-                            if current_host.is_none() {
-                                let mut addr = None;
-                                let mut is_ipv4 = false;
-                                for attr in e.attributes().flatten() {
-                                    match attr.key.as_ref() {
-                                        b"addr" => {
-                                            addr = Some(
-                                                String::from_utf8_lossy(&attr.value).to_string(),
-                                            );
-                                        }
-                                        b"addrtype" => {
-                                            is_ipv4 = attr.value.as_ref() == b"ipv4";
-                                        }
-                                        _ => {}
-                                    }
-                                }
-                                if is_ipv4 {
-                                    current_host = addr;
-                                }
-                            }
-                        }
-                        b"port" if in_host => {
-                            current_port = None;
-                            current_service = None;
-                            current_state = None;
-                            for attr in e.attributes().flatten() {
-                                if attr.key.as_ref() == b"portid" {
-                                    let val = String::from_utf8_lossy(&attr.value);
-                                    current_port = val.parse().ok();
-                                }
-                            }
-                        }
-                        b"state" if in_host && current_port.is_some() => {
-                            for attr in e.attributes().flatten() {
-                                if attr.key.as_ref() == b"state" {
-                                    current_state = Some(
-                                        String::from_utf8_lossy(&attr.value).to_string(),
-                                    );
-                                }
-                            }
-                        }
-                        b"service" if in_host && current_port.is_some() => {
-                            for attr in e.attributes().flatten() {
-                                if attr.key.as_ref() == b"name" {
-                                    current_service = Some(
-                                        String::from_utf8_lossy(&attr.value)
-                                            .to_lowercase()
-                                            .to_string(),
-                                    );
-                                }
-                            }
-                        }
-                        _ => {}
+                Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => match e.name().as_ref() {
+                    b"host" => {
+                        in_host = true;
+                        current_host = None;
                     }
-                }
+                    b"address" if in_host => {
+                        if current_host.is_none() {
+                            let mut addr = None;
+                            let mut is_ipv4 = false;
+                            for attr in e.attributes().flatten() {
+                                match attr.key.as_ref() {
+                                    b"addr" => {
+                                        addr =
+                                            Some(String::from_utf8_lossy(&attr.value).to_string());
+                                    }
+                                    b"addrtype" => {
+                                        is_ipv4 = attr.value.as_ref() == b"ipv4";
+                                    }
+                                    _ => {}
+                                }
+                            }
+                            if is_ipv4 {
+                                current_host = addr;
+                            }
+                        }
+                    }
+                    b"port" if in_host => {
+                        current_port = None;
+                        current_service = None;
+                        current_state = None;
+                        for attr in e.attributes().flatten() {
+                            if attr.key.as_ref() == b"portid" {
+                                let val = String::from_utf8_lossy(&attr.value);
+                                current_port = val.parse().ok();
+                            }
+                        }
+                    }
+                    b"state" if in_host && current_port.is_some() => {
+                        for attr in e.attributes().flatten() {
+                            if attr.key.as_ref() == b"state" {
+                                current_state =
+                                    Some(String::from_utf8_lossy(&attr.value).to_string());
+                            }
+                        }
+                    }
+                    b"service" if in_host && current_port.is_some() => {
+                        for attr in e.attributes().flatten() {
+                            if attr.key.as_ref() == b"name" {
+                                current_service = Some(
+                                    String::from_utf8_lossy(&attr.value)
+                                        .to_lowercase()
+                                        .to_string(),
+                                );
+                            }
+                        }
+                    }
+                    _ => {}
+                },
                 Ok(Event::End(ref e)) => match e.name().as_ref() {
                     b"host" => {
                         in_host = false;
@@ -118,9 +114,8 @@ impl NmapParser {
                                 }
                             }
 
-                            let is_ssl = service.contains("ssl")
-                                || service.contains("https")
-                                || port == 443;
+                            let is_ssl =
+                                service.contains("ssl") || service.contains("https") || port == 443;
                             let scheme = if is_ssl { "https" } else { "http" };
                             urls.push(format!("{}://{}:{}", scheme, host, port));
                         }

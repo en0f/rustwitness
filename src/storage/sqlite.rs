@@ -4,8 +4,8 @@ use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use sqlx::{Row, SqlitePool};
 use std::str::FromStr;
 
-use crate::models::{Header, ScanResult, Technology, TlsCertificate};
 use super::{Storage, StorageStats};
+use crate::models::{Header, ScanResult, Technology, TlsCertificate};
 
 pub struct SqliteStorage {
     pool: SqlitePool,
@@ -40,19 +40,20 @@ impl SqliteStorage {
     }
 
     async fn fetch_headers(&self, result_id: i64) -> Result<Vec<Header>> {
-        let rows = sqlx::query(
-            "SELECT id, result_id, key, value FROM headers WHERE result_id = ?"
-        )
-        .bind(result_id)
-        .fetch_all(&self.pool)
-        .await?;
+        let rows = sqlx::query("SELECT id, result_id, key, value FROM headers WHERE result_id = ?")
+            .bind(result_id)
+            .fetch_all(&self.pool)
+            .await?;
 
-        Ok(rows.iter().map(|r| Header {
-            id: Some(r.get("id")),
-            result_id: Some(r.get("result_id")),
-            key: r.get("key"),
-            value: r.get("value"),
-        }).collect())
+        Ok(rows
+            .iter()
+            .map(|r| Header {
+                id: Some(r.get("id")),
+                result_id: Some(r.get("result_id")),
+                key: r.get("key"),
+                value: r.get("value"),
+            })
+            .collect())
     }
 
     async fn fetch_tls(&self, result_id: i64) -> Result<Option<TlsCertificate>> {
@@ -78,19 +79,22 @@ impl SqliteStorage {
 
     async fn fetch_technologies(&self, result_id: i64) -> Result<Vec<Technology>> {
         let rows = sqlx::query(
-            "SELECT id, result_id, name, version, category FROM technologies WHERE result_id = ?"
+            "SELECT id, result_id, name, version, category FROM technologies WHERE result_id = ?",
         )
         .bind(result_id)
         .fetch_all(&self.pool)
         .await?;
 
-        Ok(rows.iter().map(|r| Technology {
-            id: Some(r.get("id")),
-            result_id: Some(r.get("result_id")),
-            name: r.get("name"),
-            version: r.get("version"),
-            category: r.get("category"),
-        }).collect())
+        Ok(rows
+            .iter()
+            .map(|r| Technology {
+                id: Some(r.get("id")),
+                result_id: Some(r.get("result_id")),
+                name: r.get("name"),
+                version: r.get("version"),
+                category: r.get("category"),
+            })
+            .collect())
     }
 
     fn row_to_scan_result(&self, row: &sqlx::sqlite::SqliteRow) -> ScanResult {
@@ -128,7 +132,7 @@ impl Storage for SqliteStorage {
             "INSERT INTO results (url, final_url, response_code, response_reason, proto, \
              content_length, title, perception_hash, screenshot_path, dom, console_logs, \
              network_logs, is_pdf, failed, failed_reason) \
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(&result.url)
         .bind(&result.final_url)
@@ -151,20 +155,18 @@ impl Storage for SqliteStorage {
         let result_id = row.last_insert_rowid();
 
         for header in &result.headers {
-            sqlx::query(
-                "INSERT INTO headers (result_id, key, value) VALUES (?, ?, ?)"
-            )
-            .bind(result_id)
-            .bind(&header.key)
-            .bind(&header.value)
-            .execute(&mut *tx)
-            .await?;
+            sqlx::query("INSERT INTO headers (result_id, key, value) VALUES (?, ?, ?)")
+                .bind(result_id)
+                .bind(&header.key)
+                .bind(&header.value)
+                .execute(&mut *tx)
+                .await?;
         }
 
         if let Some(tls) = &result.tls {
             sqlx::query(
                 "INSERT INTO tls_certificates (result_id, subject_cn, issuer_cn, dns_names, \
-                 not_before, not_after, serial_number) VALUES (?, ?, ?, ?, ?, ?, ?)"
+                 not_before, not_after, serial_number) VALUES (?, ?, ?, ?, ?, ?, ?)",
             )
             .bind(result_id)
             .bind(&tls.subject_cn)
@@ -179,7 +181,7 @@ impl Storage for SqliteStorage {
 
         for tech in &result.technologies {
             sqlx::query(
-                "INSERT INTO technologies (result_id, name, version, category) VALUES (?, ?, ?, ?)"
+                "INSERT INTO technologies (result_id, name, version, category) VALUES (?, ?, ?, ?)",
             )
             .bind(result_id)
             .bind(&tech.name)
@@ -197,7 +199,7 @@ impl Storage for SqliteStorage {
         let row = sqlx::query(
             "SELECT id, url, final_url, response_code, response_reason, proto, content_length, \
              title, perception_hash, screenshot_path, dom, console_logs, network_logs, \
-             is_pdf, failed, failed_reason, created_at FROM results WHERE id = ?"
+             is_pdf, failed, failed_reason, created_at FROM results WHERE id = ?",
         )
         .bind(id)
         .fetch_optional(&self.pool)
@@ -288,9 +290,7 @@ impl Storage for SqliteStorage {
 
         if !free_text_parts.is_empty() {
             let text = free_text_parts.join(" ");
-            conditions.push(
-                "(r.url LIKE ? OR r.final_url LIKE ? OR r.title LIKE ?)".to_string()
-            );
+            conditions.push("(r.url LIKE ? OR r.final_url LIKE ? OR r.title LIKE ?)".to_string());
             let pattern = format!("%{}%", text);
             bind_values.push(pattern.clone());
             bind_values.push(pattern.clone());
@@ -301,7 +301,7 @@ impl Storage for SqliteStorage {
             "SELECT DISTINCT r.id, r.url, r.final_url, r.response_code, r.response_reason, \
              r.proto, r.content_length, r.title, r.perception_hash, r.screenshot_path, \
              r.dom, r.console_logs, r.network_logs, r.is_pdf, r.failed, r.failed_reason, \
-             r.created_at FROM results r"
+             r.created_at FROM results r",
         );
 
         if needs_tech_join {
@@ -344,7 +344,7 @@ impl Storage for SqliteStorage {
              (SELECT COUNT(*) FROM results) AS total_results, \
              (SELECT COUNT(*) FROM results WHERE failed = 0) AS successful, \
              (SELECT COUNT(*) FROM results WHERE failed = 1) AS failed, \
-             (SELECT COUNT(*) FROM technologies) AS total_technologies"
+             (SELECT COUNT(*) FROM technologies) AS total_technologies",
         )
         .fetch_one(&self.pool)
         .await?;
@@ -367,7 +367,7 @@ impl Storage for SqliteStorage {
 
     async fn clean_older_than(&self, days: i64) -> Result<u64> {
         let result = sqlx::query(
-            "DELETE FROM results WHERE created_at < datetime('now', '-' || ? || ' days')"
+            "DELETE FROM results WHERE created_at < datetime('now', '-' || ? || ' days')",
         )
         .bind(days)
         .execute(&self.pool)

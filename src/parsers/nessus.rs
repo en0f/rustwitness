@@ -50,8 +50,7 @@ impl NessusParser {
                                     item_port = val.parse().ok();
                                 }
                                 b"svc_name" => {
-                                    let svc =
-                                        String::from_utf8_lossy(&attr.value).to_lowercase();
+                                    let svc = String::from_utf8_lossy(&attr.value).to_lowercase();
                                     if svc.contains("www") || svc.contains("https") {
                                         is_web_by_attrs = true;
                                     }

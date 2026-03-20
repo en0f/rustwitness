@@ -10,8 +10,8 @@ use rustwitness::cli::db::{DbCommand, DbSubcommand};
 use rustwitness::cli::scan::{ScanCommand, ScanSubcommand};
 use rustwitness::cli::{Cli, Commands};
 use rustwitness::parsers::{CidrParser, FileParser, NessusParser, NmapParser};
-use rustwitness::scanner::ScannerConfig;
 use rustwitness::scanner::Scanner;
+use rustwitness::scanner::ScannerConfig;
 use rustwitness::server::build_router;
 use rustwitness::storage::{create_storage, Storage};
 use rustwitness::writers::{CsvWriter, DbWriter, FanoutWriter, JsonlWriter, StdoutWriter, Writer};
@@ -32,7 +32,7 @@ async fn main() -> Result<()> {
         .init();
 
     match cli.command {
-        Commands::Scan(scan) => handle_scan(scan).await?,
+        Commands::Scan(scan) => handle_scan(*scan).await?,
         Commands::Server(args) => {
             let storage = Arc::from(create_storage(&args.db_uri).await?);
             let router = build_router(
@@ -209,14 +209,19 @@ async fn handle_db(db: DbCommand) -> Result<()> {
         }
         DbSubcommand::Clean(clean_args) => {
             let storage = create_storage(db_uri).await?;
-            let deleted = storage.clean_older_than(clean_args.older_than as i64).await?;
+            let deleted = storage
+                .clean_older_than(clean_args.older_than as i64)
+                .await?;
             println!(
                 "Deleted {} results older than {} days",
                 deleted, clean_args.older_than
             );
         }
         DbSubcommand::Migrate(migrate_args) => {
-            println!("Migration from {} not yet fully implemented", migrate_args.from);
+            println!(
+                "Migration from {} not yet fully implemented",
+                migrate_args.from
+            );
             println!("This will be completed in a future update.");
         }
     }
@@ -228,10 +233,7 @@ async fn handle_db(db: DbCommand) -> Result<()> {
 fn parse_resolution(s: &str) -> Result<(u32, u32)> {
     let parts: Vec<&str> = s.split(&['x', 'X', ','][..]).collect();
     if parts.len() != 2 {
-        anyhow::bail!(
-            "Invalid resolution: {}. Use format WxH (e.g., 1440x900)",
-            s
-        );
+        anyhow::bail!("Invalid resolution: {}. Use format WxH (e.g., 1440x900)", s);
     }
     Ok((parts[0].parse()?, parts[1].parse()?))
 }
@@ -241,9 +243,9 @@ fn parse_headers(headers: &[String]) -> Result<Vec<(String, String)>> {
     headers
         .iter()
         .map(|h| {
-            let (k, v) = h.split_once(':').ok_or_else(|| {
-                anyhow::anyhow!("Invalid header: {}. Use format Key:Value", h)
-            })?;
+            let (k, v) = h
+                .split_once(':')
+                .ok_or_else(|| anyhow::anyhow!("Invalid header: {}. Use format Key:Value", h))?;
             Ok((k.trim().to_string(), v.trim().to_string()))
         })
         .collect()

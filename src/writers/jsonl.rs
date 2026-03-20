@@ -1,9 +1,9 @@
-use std::fs::{File, OpenOptions};
-use std::io::Write;
+use super::Writer;
+use crate::models::ScanResult;
 use anyhow::Result;
 use async_trait::async_trait;
-use crate::models::ScanResult;
-use super::Writer;
+use std::fs::{File, OpenOptions};
+use std::io::Write;
 
 pub struct JsonlWriter {
     file: File,
@@ -11,10 +11,7 @@ pub struct JsonlWriter {
 
 impl JsonlWriter {
     pub fn new(path: &str) -> Result<Self> {
-        let file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(path)?;
+        let file = OpenOptions::new().create(true).append(true).open(path)?;
         Ok(Self { file })
     }
 }

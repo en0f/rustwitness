@@ -57,7 +57,8 @@ fn parse_pattern(raw: &str) -> Result<PatternWithVersion> {
     let regex = if pattern_str.is_empty() {
         Regex::new("").context("failed to compile empty regex")?
     } else {
-        Regex::new(pattern_str).with_context(|| format!("failed to compile regex: {pattern_str}"))?
+        Regex::new(pattern_str)
+            .with_context(|| format!("failed to compile regex: {pattern_str}"))?
     };
 
     Ok(PatternWithVersion {

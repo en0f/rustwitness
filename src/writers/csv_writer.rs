@@ -1,8 +1,8 @@
-use std::fs::File;
+use super::Writer;
+use crate::models::ScanResult;
 use anyhow::Result;
 use async_trait::async_trait;
-use crate::models::ScanResult;
-use super::Writer;
+use std::fs::File;
 
 pub struct CsvWriter {
     writer: csv::Writer<File>,
@@ -49,17 +49,26 @@ impl Writer for CsvWriter {
         self.writer.write_record([
             &result.url,
             &result.final_url.as_deref().unwrap_or("").to_string(),
-            &result.response_code.map(|c| c.to_string()).unwrap_or_default(),
+            &result
+                .response_code
+                .map(|c| c.to_string())
+                .unwrap_or_default(),
             &result.response_reason.as_deref().unwrap_or("").to_string(),
             &result.proto.as_deref().unwrap_or("").to_string(),
-            &result.content_length.map(|c| c.to_string()).unwrap_or_default(),
+            &result
+                .content_length
+                .map(|c| c.to_string())
+                .unwrap_or_default(),
             &result.title.as_deref().unwrap_or("").to_string(),
             &result.perception_hash.as_deref().unwrap_or("").to_string(),
             &result.screenshot_path.as_deref().unwrap_or("").to_string(),
             &technologies,
             &result.failed.to_string(),
             &result.failed_reason.as_deref().unwrap_or("").to_string(),
-            &result.created_at.map(|c| c.to_rfc3339()).unwrap_or_default(),
+            &result
+                .created_at
+                .map(|c| c.to_rfc3339())
+                .unwrap_or_default(),
         ])?;
         Ok(())
     }

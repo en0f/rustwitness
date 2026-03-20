@@ -1,5 +1,5 @@
 use rustwitness::models::*;
-use rustwitness::storage::{Storage, SqliteStorage};
+use rustwitness::storage::{SqliteStorage, Storage};
 use tempfile::TempDir;
 
 async fn create_test_store() -> (SqliteStorage, TempDir) {

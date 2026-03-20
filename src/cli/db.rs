@@ -6,7 +6,11 @@ pub struct DbCommand {
     pub command: DbSubcommand,
 
     /// Database connection URI
-    #[arg(long, default_value = "sqlite://rustwitness.sqlite3?mode=rwc", global = true)]
+    #[arg(
+        long,
+        default_value = "sqlite://rustwitness.sqlite3?mode=rwc",
+        global = true
+    )]
     pub db_uri: String,
 }
 

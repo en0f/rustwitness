@@ -37,7 +37,8 @@ fn test_detect_apache_with_version() {
 #[test]
 fn test_detect_jquery_from_body() {
     let engine = TechEngine::from_file("testdata/technologies_test.json").unwrap();
-    let body = r#"<html><head><script src="/js/jquery-3.6.0.min.js"></script></head><body></body></html>"#;
+    let body =
+        r#"<html><head><script src="/js/jquery-3.6.0.min.js"></script></head><body></body></html>"#;
     let techs = engine.detect(&[], body, &[]);
     assert!(
         techs.iter().any(|t| t.name == "jQuery"),
@@ -51,7 +52,8 @@ fn test_detect_jquery_from_body() {
 #[test]
 fn test_detect_wordpress_from_html() {
     let engine = TechEngine::from_file("testdata/technologies_test.json").unwrap();
-    let body = r#"<link rel="stylesheet" href="https://example.com/wp-content/themes/flavor/style.css">"#;
+    let body =
+        r#"<link rel="stylesheet" href="https://example.com/wp-content/themes/flavor/style.css">"#;
     let techs = engine.detect(&[], body, &[]);
     assert!(
         techs.iter().any(|t| t.name == "WordPress"),
@@ -94,7 +96,10 @@ fn test_detect_multiple_technologies() {
     let names: Vec<&str> = techs.iter().map(|t| t.name.as_str()).collect();
     assert!(names.contains(&"Nginx"), "missing Nginx in {names:?}");
     assert!(names.contains(&"PHP"), "missing PHP in {names:?}");
-    assert!(names.contains(&"WordPress"), "missing WordPress in {names:?}");
+    assert!(
+        names.contains(&"WordPress"),
+        "missing WordPress in {names:?}"
+    );
     assert!(names.contains(&"jQuery"), "missing jQuery in {names:?}");
 }
 
