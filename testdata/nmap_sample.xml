@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX nmap_sample.xml 192.168.1.0/24" start="1700000000" startstr="Wed Nov 15 00:00:00 2023" version="7.94" xmloutputversion="1.05">
+  <host starttime="1700000000" endtime="1700000010">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.168.1.1" addrtype="ipv4"/>
+    <hostnames><hostname name="host1.local" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Apache httpd" version="2.4.52"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="Apache httpd" version="2.4.52" tunnel="ssl"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.9p1"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1700000000" endtime="1700000010">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.168.1.2" addrtype="ipv4"/>
+    <hostnames><hostname name="host2.local" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack"/>
+        <service name="http-proxy" product="Squid" version="5.2"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="nginx" version="1.22" tunnel="ssl"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1700000000" endtime="1700000010">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.168.1.3" addrtype="ipv4"/>
+    <hostnames><hostname name="host3.local" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="80">
+        <state state="closed" reason="reset"/>
+        <service name="http"/>
+      </port>
+    </ports>
+  </host>
+  <runstats><finished time="1700000020" timestr="Wed Nov 15 00:00:20 2023" elapsed="20"/></runstats>
+</nmaprun>

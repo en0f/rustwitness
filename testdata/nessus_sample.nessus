@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+  <Policy>
+    <policyName>Web Server Scan</policyName>
+  </Policy>
+  <Report name="Web Server Scan">
+    <ReportHost name="192.168.1.10">
+      <HostProperties>
+        <tag name="host-ip">192.168.1.10</tag>
+        <tag name="operating-system">Linux 5.x</tag>
+      </HostProperties>
+      <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="22964" pluginName="Service Detection" pluginFamily="Service detection">
+        <plugin_output>A web server is running on this port.</plugin_output>
+        <description>The remote service is a web server.</description>
+      </ReportItem>
+      <ReportItem port="443" svc_name="www" protocol="tcp" severity="0" pluginID="22964" pluginName="Service Detection" pluginFamily="Service detection">
+        <plugin_output>A web server using https is running on this port.</plugin_output>
+        <description>The remote service is a web server.</description>
+      </ReportItem>
+    </ReportHost>
+    <ReportHost name="192.168.1.20">
+      <HostProperties>
+        <tag name="host-ip">192.168.1.20</tag>
+        <tag name="operating-system">Windows Server 2019</tag>
+      </HostProperties>
+      <ReportItem port="8443" svc_name="https" protocol="tcp" severity="0" pluginID="22964" pluginName="Service Detection" pluginFamily="Service detection">
+        <plugin_output>An https web server is running on this port.</plugin_output>
+        <description>The remote service is a web server.</description>
+      </ReportItem>
+      <ReportItem port="22" svc_name="ssh" protocol="tcp" severity="0" pluginID="22964" pluginName="Service Detection" pluginFamily="Service detection">
+        <plugin_output>An SSH server is running on this port.</plugin_output>
+        <description>The remote service is an SSH server.</description>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>

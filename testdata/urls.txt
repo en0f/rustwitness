@@ -1,0 +1,6 @@
+https://example.com
+http://test.local:8080
+https://foo.bar/path
+# comment line
+
+invalid-not-a-url

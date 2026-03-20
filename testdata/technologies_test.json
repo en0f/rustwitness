@@ -1,0 +1,56 @@
+{
+  "Nginx": {
+    "cats": [22],
+    "headers": { "Server": "nginx(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "http://nginx.org"
+  },
+  "Apache": {
+    "cats": [22],
+    "headers": { "Server": "Apache(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://apache.org"
+  },
+  "jQuery": {
+    "cats": [12],
+    "scriptSrc": "jquery[.-]([\\d.]*\\d)[/.].*\\.js\\;version:\\1",
+    "website": "https://jquery.com"
+  },
+  "React": {
+    "cats": [12],
+    "scriptSrc": "react(?:\\.min)?\\.js",
+    "html": "data-reactroot",
+    "website": "https://reactjs.org"
+  },
+  "WordPress": {
+    "cats": [1],
+    "html": "/wp-content/",
+    "headers": { "X-Powered-By": "WordPress" },
+    "website": "https://wordpress.org"
+  },
+  "PHP": {
+    "cats": [27],
+    "headers": { "X-Powered-By": "PHP(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://php.net"
+  },
+  "Cloudflare": {
+    "cats": [31],
+    "headers": { "Server": "cloudflare", "cf-ray": "" },
+    "website": "https://www.cloudflare.com"
+  },
+  "Express": {
+    "cats": [18],
+    "headers": { "X-Powered-By": "Express" },
+    "website": "https://expressjs.com"
+  },
+  "Bootstrap": {
+    "cats": [12],
+    "html": ["bootstrap\\.min\\.css", "bootstrap\\.min\\.js"],
+    "scriptSrc": "bootstrap(?:\\.min)?\\.js",
+    "website": "https://getbootstrap.com"
+  },
+  "Google Analytics": {
+    "cats": [12],
+    "html": ["google-analytics\\.com/(?:ga|analytics)\\.js", "gtag/js\\?id=UA-"],
+    "scriptSrc": "google-analytics\\.com/(?:ga|analytics)\\.js",
+    "website": "https://google.com/analytics"
+  }
+}
