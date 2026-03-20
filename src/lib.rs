@@ -4,6 +4,7 @@ pub mod models;
 pub mod parsers;
 pub mod preflight;
 pub mod scanner;
+pub mod server;
 pub mod storage;
 pub mod tech;
 pub mod writers;
