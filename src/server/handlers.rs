@@ -7,16 +7,34 @@ use serde::Deserialize;
 use std::sync::Arc;
 use crate::server::routes::AppState;
 
+#[utoipa::path(
+    get,
+    path = "/api/ping",
+    responses(
+        (status = 200, description = "Server health check", body = String)
+    )
+)]
 pub async fn ping() -> &'static str {
     "pong"
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, utoipa::IntoParams)]
 pub struct PaginationParams {
+    /// Page number (default: 1)
     page: Option<i64>,
+    /// Results per page (default: 20)
     per_page: Option<i64>,
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/results",
+    params(PaginationParams),
+    responses(
+        (status = 200, description = "List of scan results", body = Vec<crate::models::ScanResult>),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn list_results(
     State(state): State<Arc<AppState>>,
     Query(params): Query<PaginationParams>,
@@ -30,6 +48,18 @@ pub async fn list_results(
     }
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/results/{id}",
+    params(
+        ("id" = i64, Path, description = "Scan result ID")
+    ),
+    responses(
+        (status = 200, description = "Scan result details", body = crate::models::ScanResult),
+        (status = 404, description = "Result not found"),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn get_result(
     State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
@@ -41,6 +71,18 @@ pub async fn get_result(
     }
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/results/{id}/screenshot",
+    params(
+        ("id" = i64, Path, description = "Scan result ID")
+    ),
+    responses(
+        (status = 200, description = "Screenshot image or PDF", content_type = "application/octet-stream"),
+        (status = 404, description = "Screenshot not found"),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn get_screenshot(
     State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
@@ -70,6 +112,17 @@ pub async fn get_screenshot(
     }
 }
 
+#[utoipa::path(
+    delete,
+    path = "/api/results/{id}",
+    params(
+        ("id" = i64, Path, description = "Scan result ID")
+    ),
+    responses(
+        (status = 200, description = "Result deleted"),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn delete_result(
     State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
@@ -87,13 +140,25 @@ pub async fn delete_result(
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, utoipa::IntoParams)]
 pub struct SearchParams {
+    /// Search query string
     q: String,
+    /// Page number (default: 1)
     page: Option<i64>,
+    /// Results per page (default: 20)
     per_page: Option<i64>,
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/search",
+    params(SearchParams),
+    responses(
+        (status = 200, description = "Search results", body = Vec<crate::models::ScanResult>),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn search(
     State(state): State<Arc<AppState>>,
     Query(params): Query<SearchParams>,
@@ -107,6 +172,14 @@ pub async fn search(
     }
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/stats",
+    responses(
+        (status = 200, description = "Storage statistics", body = crate::storage::StorageStats),
+        (status = 500, description = "Internal server error")
+    )
+)]
 pub async fn stats(
     State(state): State<Arc<AppState>>,
 ) -> impl IntoResponse {

@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct ScanResult {
     pub id: Option<i64>,
     pub url: String,
@@ -25,7 +25,7 @@ pub struct ScanResult {
     pub technologies: Vec<Technology>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct Header {
     pub id: Option<i64>,
     pub result_id: Option<i64>,
@@ -33,7 +33,7 @@ pub struct Header {
     pub value: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct TlsCertificate {
     pub id: Option<i64>,
     pub result_id: Option<i64>,
@@ -45,7 +45,7 @@ pub struct TlsCertificate {
     pub serial_number: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct Technology {
     pub id: Option<i64>,
     pub result_id: Option<i64>,

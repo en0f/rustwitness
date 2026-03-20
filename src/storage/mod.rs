@@ -2,7 +2,9 @@ use anyhow::Result;
 use async_trait::async_trait;
 use crate::models::ScanResult;
 
+pub mod postgres;
 pub mod sqlite;
+pub use postgres::PostgresStorage;
 pub use sqlite::SqliteStorage;
 
 #[async_trait]
@@ -18,7 +20,7 @@ pub trait Storage: Send + Sync {
     async fn clean_older_than(&self, days: i64) -> Result<u64>;
 }
 
-#[derive(Debug, serde::Serialize)]
+#[derive(Debug, serde::Serialize, utoipa::ToSchema)]
 pub struct StorageStats {
     pub total_results: i64,
     pub successful: i64,
@@ -29,9 +31,9 @@ pub struct StorageStats {
 pub async fn create_storage(uri: &str) -> Result<Box<dyn Storage>> {
     if uri.starts_with("sqlite://") {
         Ok(Box::new(SqliteStorage::new(uri).await?))
-    } else if uri.starts_with("postgres://") {
-        anyhow::bail!("Postgres support not yet implemented")
+    } else if uri.starts_with("postgres://") || uri.starts_with("postgresql://") {
+        Ok(Box::new(PostgresStorage::new(uri).await?))
     } else {
-        anyhow::bail!("Unsupported database URI scheme: {}", uri)
+        anyhow::bail!("Unsupported database URI: {}", uri)
     }
 }
