@@ -1,1 +1,268 @@
-{}
+{
+  "Nginx": {
+    "cats": [22],
+    "headers": { "Server": "nginx(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "http://nginx.org"
+  },
+  "Apache": {
+    "cats": [22],
+    "headers": { "Server": "Apache(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://apache.org"
+  },
+  "Apache Tomcat": {
+    "cats": [22],
+    "headers": { "Server": "Apache-Coyote(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://tomcat.apache.org"
+  },
+  "Microsoft IIS": {
+    "cats": [22],
+    "headers": { "Server": "Microsoft-IIS(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://www.iis.net"
+  },
+  "LiteSpeed": {
+    "cats": [22],
+    "headers": { "Server": "LiteSpeed" },
+    "website": "https://www.litespeedtech.com"
+  },
+  "OpenResty": {
+    "cats": [22],
+    "headers": { "Server": "openresty(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://openresty.org"
+  },
+  "Caddy": {
+    "cats": [22],
+    "headers": { "Server": "Caddy" },
+    "website": "https://caddyserver.com"
+  },
+  "jQuery": {
+    "cats": [12],
+    "scriptSrc": "jquery[.-]([\\d.]*\\d)[/.].*\\.js\\;version:\\1",
+    "website": "https://jquery.com"
+  },
+  "jQuery UI": {
+    "cats": [12],
+    "scriptSrc": "jquery-ui[.-]([\\d.]*\\d)[/.].*\\.js\\;version:\\1",
+    "website": "https://jqueryui.com"
+  },
+  "React": {
+    "cats": [12],
+    "scriptSrc": "react(?:\\.min)?\\.js",
+    "html": "data-reactroot",
+    "website": "https://reactjs.org"
+  },
+  "Vue.js": {
+    "cats": [12],
+    "scriptSrc": "vue(?:\\.min)?\\.js",
+    "html": "data-v-[a-f0-9]",
+    "website": "https://vuejs.org"
+  },
+  "Angular": {
+    "cats": [12],
+    "html": "ng-version=\"([\\d.]+)\"\\;version:\\1",
+    "website": "https://angular.io"
+  },
+  "AngularJS": {
+    "cats": [12],
+    "scriptSrc": "angular(?:\\.min)?\\.js",
+    "html": "ng-app",
+    "website": "https://angularjs.org"
+  },
+  "Bootstrap": {
+    "cats": [12],
+    "html": ["bootstrap\\.min\\.css", "bootstrap\\.min\\.js"],
+    "scriptSrc": "bootstrap(?:\\.min)?\\.js",
+    "website": "https://getbootstrap.com"
+  },
+  "Modernizr": {
+    "cats": [12],
+    "scriptSrc": "modernizr(?:\\.min)?\\.js",
+    "website": "https://modernizr.com"
+  },
+  "Lodash": {
+    "cats": [12],
+    "scriptSrc": "lodash(?:\\.min)?\\.js",
+    "website": "https://lodash.com"
+  },
+  "Underscore.js": {
+    "cats": [12],
+    "scriptSrc": "underscore(?:\\.min)?\\.js",
+    "website": "https://underscorejs.org"
+  },
+  "WordPress": {
+    "cats": [1],
+    "html": "/wp-content/",
+    "headers": { "X-Powered-By": "WordPress" },
+    "meta": { "generator": "WordPress(?:\\s([\\d.]+))?\\;version:\\1" },
+    "website": "https://wordpress.org"
+  },
+  "Drupal": {
+    "cats": [1],
+    "headers": { "X-Generator": "Drupal(?:\\s([\\d.]+))?\\;version:\\1" },
+    "html": "Drupal.settings",
+    "website": "https://drupal.org"
+  },
+  "Joomla": {
+    "cats": [1],
+    "meta": { "generator": "Joomla" },
+    "html": "/media/jui/",
+    "website": "https://www.joomla.org"
+  },
+  "Squarespace": {
+    "cats": [1],
+    "html": "<!-- This is Squarespace",
+    "website": "https://www.squarespace.com"
+  },
+  "Wix": {
+    "cats": [1],
+    "html": "X-Wix-",
+    "meta": { "generator": "Wix\\.com" },
+    "website": "https://www.wix.com"
+  },
+  "Ghost": {
+    "cats": [1],
+    "html": "ghost-(?:url|api)",
+    "meta": { "generator": "Ghost(?:\\s([\\d.]+))?\\;version:\\1" },
+    "website": "https://ghost.org"
+  },
+  "PHP": {
+    "cats": [27],
+    "headers": { "X-Powered-By": "PHP(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://php.net"
+  },
+  "Python": {
+    "cats": [27],
+    "headers": { "X-Powered-By": "Python(?:/([\\d.]+))?\\;version:\\1" },
+    "website": "https://python.org"
+  },
+  "Ruby": {
+    "cats": [27],
+    "headers": { "X-Powered-By": "Phusion Passenger" },
+    "website": "https://www.ruby-lang.org"
+  },
+  "ASP.NET": {
+    "cats": [18],
+    "headers": { "X-Powered-By": "ASP\\.NET", "X-AspNet-Version": "([\\d.]+)\\;version:\\1" },
+    "website": "https://dotnet.microsoft.com"
+  },
+  "Express": {
+    "cats": [18],
+    "headers": { "X-Powered-By": "Express" },
+    "website": "https://expressjs.com"
+  },
+  "Django": {
+    "cats": [18],
+    "headers": { "X-Frame-Options": "SAMEORIGIN" },
+    "html": "csrfmiddlewaretoken",
+    "website": "https://djangoproject.com"
+  },
+  "Laravel": {
+    "cats": [18],
+    "cookies": { "laravel_session": "" },
+    "website": "https://laravel.com"
+  },
+  "Ruby on Rails": {
+    "cats": [18],
+    "headers": { "X-Powered-By": "Phusion Passenger" },
+    "cookies": { "_rails_session": "" },
+    "website": "https://rubyonrails.org"
+  },
+  "Next.js": {
+    "cats": [18],
+    "headers": { "X-Powered-By": "Next\\.js" },
+    "html": "__NEXT_DATA__",
+    "website": "https://nextjs.org"
+  },
+  "Nuxt.js": {
+    "cats": [18],
+    "html": ["__NUXT__", "_nuxt/"],
+    "website": "https://nuxtjs.org"
+  },
+  "Gatsby": {
+    "cats": [47],
+    "html": "gatsby-",
+    "meta": { "generator": "Gatsby(?:\\s([\\d.]+))?\\;version:\\1" },
+    "website": "https://www.gatsbyjs.com"
+  },
+  "Hugo": {
+    "cats": [47],
+    "meta": { "generator": "Hugo(?:\\s([\\d.]+))?\\;version:\\1" },
+    "website": "https://gohugo.io"
+  },
+  "Jekyll": {
+    "cats": [47],
+    "meta": { "generator": "Jekyll(?:\\sv([\\d.]+))?\\;version:\\1" },
+    "website": "https://jekyllrb.com"
+  },
+  "Cloudflare": {
+    "cats": [31],
+    "headers": { "Server": "cloudflare", "cf-ray": "" },
+    "website": "https://www.cloudflare.com"
+  },
+  "Amazon CloudFront": {
+    "cats": [31],
+    "headers": { "Via": "CloudFront", "X-Amz-Cf-Id": "" },
+    "website": "https://aws.amazon.com/cloudfront"
+  },
+  "Fastly": {
+    "cats": [31],
+    "headers": { "Via": "varnish", "X-Fastly-Request-ID": "" },
+    "website": "https://www.fastly.com"
+  },
+  "Akamai": {
+    "cats": [31],
+    "headers": { "X-Akamai-Transformed": "" },
+    "website": "https://www.akamai.com"
+  },
+  "Google Analytics": {
+    "cats": [12],
+    "html": ["google-analytics\\.com/(?:ga|analytics)\\.js", "gtag/js\\?id=UA-"],
+    "scriptSrc": "google-analytics\\.com/(?:ga|analytics)\\.js",
+    "website": "https://google.com/analytics"
+  },
+  "Google Tag Manager": {
+    "cats": [12],
+    "html": "googletagmanager\\.com/gtm\\.js",
+    "website": "https://tagmanager.google.com"
+  },
+  "Font Awesome": {
+    "cats": [12],
+    "html": "font-awesome(?:\\.min)?\\.css",
+    "scriptSrc": "fontawesome",
+    "website": "https://fontawesome.com"
+  },
+  "Moment.js": {
+    "cats": [12],
+    "scriptSrc": "moment(?:\\.min)?\\.js",
+    "website": "https://momentjs.com"
+  },
+  "D3.js": {
+    "cats": [12],
+    "scriptSrc": "d3(?:\\.min)?\\.js",
+    "website": "https://d3js.org"
+  },
+  "Webpack": {
+    "cats": [12],
+    "html": "webpackJsonp",
+    "website": "https://webpack.js.org"
+  },
+  "Varnish": {
+    "cats": [22],
+    "headers": { "Via": "varnish", "X-Varnish": "" },
+    "website": "https://varnish-cache.org"
+  },
+  "Heroku": {
+    "cats": [62],
+    "headers": { "Via": "vegur" },
+    "website": "https://www.heroku.com"
+  },
+  "Vercel": {
+    "cats": [62],
+    "headers": { "Server": "Vercel", "X-Vercel-Id": "" },
+    "website": "https://vercel.com"
+  },
+  "Netlify": {
+    "cats": [62],
+    "headers": { "Server": "Netlify", "X-NF-Request-ID": "" },
+    "website": "https://www.netlify.com"
+  }
+}
