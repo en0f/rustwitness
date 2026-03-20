@@ -12,6 +12,7 @@ use rustwitness::cli::{Cli, Commands};
 use rustwitness::parsers::{CidrParser, FileParser, NessusParser, NmapParser};
 use rustwitness::scanner::ScannerConfig;
 use rustwitness::scanner::Scanner;
+use rustwitness::server::build_router;
 use rustwitness::storage::{create_storage, Storage};
 use rustwitness::writers::{CsvWriter, DbWriter, FanoutWriter, JsonlWriter, StdoutWriter, Writer};
 
@@ -32,8 +33,18 @@ async fn main() -> Result<()> {
 
     match cli.command {
         Commands::Scan(scan) => handle_scan(scan).await?,
-        Commands::Server(_) => {
-            println!("Server not implemented yet (Task 12)");
+        Commands::Server(args) => {
+            let storage = Arc::from(create_storage(&args.db_uri).await?);
+            let router = build_router(
+                storage,
+                PathBuf::from(&args.screenshot_dir),
+                args.enable_submit,
+                args.base_path.clone(),
+            );
+            let addr = format!("{}:{}", args.host, args.port);
+            println!("Server starting at http://{}", addr);
+            let listener = tokio::net::TcpListener::bind(&addr).await?;
+            axum::serve(listener, router).await?;
         }
         Commands::Db(db) => handle_db(db).await?,
     }
