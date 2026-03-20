@@ -1,1 +1,51 @@
-<html><body><h1>Rustwitness</h1><p>UI coming in Task 13</p></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rustwitness</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><a href="#/" style="color:var(--text);text-decoration:none">Rustwitness</a></h1>
+                <div class="stats-bar" id="stats-bar">
+                    <span>Loading stats...</span>
+                </div>
+            </div>
+            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">Light Mode</button>
+        </header>
+
+        <!-- Gallery View -->
+        <div id="gallery-view">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search: title:X tech:X header:X body:X p:200 or free text">
+            </div>
+            <div class="results-grid" id="results-grid">
+                <div class="empty-state">
+                    <h2>No results yet</h2>
+                    <p>Run a scan to get started.</p>
+                </div>
+            </div>
+            <div class="pagination">
+                <button id="prev-btn" disabled>Previous</button>
+                <span class="page-info" id="page-info">Page 1</span>
+                <button id="next-btn" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Detail View -->
+        <div id="detail-view" style="display:none">
+            <a href="#/" class="back-btn">&larr; Back to Gallery</a>
+            <div class="detail-view" id="detail-content">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
